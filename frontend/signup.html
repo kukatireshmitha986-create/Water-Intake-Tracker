@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Signup - Water Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+<h1>
+💧 Water Tracker
+</h1>
+
+</nav>
+
+
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<h2>
+📝 Create Account
+</h2>
+
+
+<br>
+
+
+<input
+type="text"
+id="signupName"
+placeholder="Enter your name">
+
+
+<br><br>
+
+
+<input
+type="email"
+id="signupEmail"
+placeholder="Enter email">
+
+
+<br><br>
+
+
+<input
+type="password"
+id="signupPassword"
+placeholder="Create password">
+
+
+<br><br>
+
+
+<button onclick="signupUser()">
+
+Create Account
+
+</button>
+
+
+
+<p style="margin-top:20px;">
+
+Already have account?
+
+<a href="login.html">
+Login
+</a>
+
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<footer>
+
+<p>
+
+© 2026 Water Intake Tracker |
+Developed by K. Reshmitha
+
+</p>
+
+</footer>
+
+
+
+
+
+
+
+<script>
+
+
+async function signupUser(){
+
+
+let name =
+document.getElementById(
+"signupName"
+).value;
+
+
+
+let email =
+document.getElementById(
+"signupEmail"
+).value;
+
+
+
+let password =
+document.getElementById(
+"signupPassword"
+).value;
+
+
+
+
+if(!name || !email || !password){
+
+
+alert(
+"Please fill all fields"
+);
+
+
+return;
+
+
+}
+
+
+
+
+try{
+
+
+let response =
+await fetch(
+"http://localhost:5000/api/auth/signup",
+{
+
+
+method:"POST",
+
+
+headers:{
+
+"Content-Type":
+"application/json"
+
+},
+
+
+body:JSON.stringify({
+
+name:name,
+
+email:email,
+
+password:password
+
+})
+
+
+});
+
+
+
+
+
+let data =
+await response.json();
+
+
+
+alert(
+data.message
+);
+
+
+
+
+
+if(response.ok){
+
+
+window.location.href =
+"login.html";
+
+
+}
+
+
+
+}
+
+
+catch(error){
+
+
+alert(
+"Backend server not running"
+);
+
+
+}
+
+
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+</html>

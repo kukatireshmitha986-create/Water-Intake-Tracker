@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Profile - Water Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<script>
+
+if(localStorage.getItem("loggedIn") !== "true"){
+
+    window.location.href="login.html";
+
+}
+
+</script>
+
+
+
+
+
+<nav class="navbar">
+
+<h1>
+💧 Water Tracker
+</h1>
+
+
+<div class="nav-links">
+
+<a href="index.html">
+Home
+</a>
+
+
+<a href="profile.html">
+Profile
+</a>
+
+
+<button onclick="toggleDarkMode()">
+🌙 Dark Mode
+</button>
+
+
+<button onclick="logout()">
+Logout
+</button>
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+<div class="container">
+
+
+
+<div class="welcome-card">
+
+
+<h2>
+👤 My Profile
+</h2>
+
+
+<p>
+Update your personal information
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card profile-card">
+
+
+<!-- Profile Image -->
+
+
+<img
+
+id="profileImage"
+
+src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+
+width="120"
+
+height="120"
+
+style="border-radius:50%;object-fit:cover;display:block;margin:auto;"
+
+>
+
+
+
+
+<br>
+
+
+
+<input
+
+type="file"
+
+id="imageUpload"
+
+accept="image/*"
+
+onchange="uploadImage()"
+
+>
+
+
+
+
+
+
+
+<br><br>
+
+
+
+<label>
+Full Name
+</label>
+
+
+<input
+
+type="text"
+
+id="profileName"
+
+placeholder="Enter name"
+
+>
+
+
+
+<br><br>
+
+
+
+
+<label>
+Email
+</label>
+
+
+<input
+
+type="email"
+
+id="profileEmail"
+
+placeholder="Enter email"
+
+>
+
+
+
+
+
+<br><br>
+
+
+
+
+<label>
+Age
+</label>
+
+
+<input
+
+type="number"
+
+id="profileAge"
+
+placeholder="Enter age"
+
+>
+
+
+
+
+
+<br><br>
+
+
+
+
+<label>
+Weight (kg)
+</label>
+
+
+<input
+
+type="number"
+
+id="profileWeight"
+
+placeholder="Enter weight"
+
+>
+
+
+
+
+
+
+<br><br>
+
+
+
+
+<label>
+Daily Goal (ml)
+</label>
+
+
+<input
+
+type="number"
+
+id="profileGoal"
+
+value="2000"
+
+>
+
+
+
+
+
+
+<br><br>
+
+
+
+
+<button onclick="saveProfile()">
+
+💾 Save Profile
+
+</button>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="streak-card">
+
+
+<h2>
+💧 Recommended Intake
+</h2>
+
+
+<h1 id="recommendation">
+
+0 ml
+
+</h1>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+
+© 2026 Water Intake Tracker |
+Developed by K. Reshmitha
+
+</p>
+
+
+</footer>
+
+
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+<script>
+
+
+
+// ============================
+// LOAD PROFILE
+// ============================
+
+
+window.onload=function(){
+
+
+document.getElementById("profileName").value =
+localStorage.getItem("name") || "";
+
+
+
+document.getElementById("profileEmail").value =
+localStorage.getItem("email") || "";
+
+
+
+document.getElementById("profileAge").value =
+localStorage.getItem("age") || "";
+
+
+
+document.getElementById("profileWeight").value =
+localStorage.getItem("weight") || "";
+
+
+
+document.getElementById("profileGoal").value =
+localStorage.getItem("goal") || 2000;
+
+
+
+let savedImage =
+localStorage.getItem("profileImage");
+
+
+
+if(savedImage){
+
+document.getElementById(
+"profileImage"
+).src=savedImage;
+
+}
+
+
+
+calculateWater();
+
+
+
+};
+
+
+
+
+
+
+
+
+// ============================
+// SAVE PROFILE
+// ============================
+
+
+function saveProfile(){
+
+
+
+let name =
+document.getElementById(
+"profileName"
+).value;
+
+
+
+let email =
+document.getElementById(
+"profileEmail"
+).value;
+
+
+
+let age =
+document.getElementById(
+"profileAge"
+).value;
+
+
+
+let weight =
+document.getElementById(
+"profileWeight"
+).value;
+
+
+
+let goal =
+document.getElementById(
+"profileGoal"
+).value;
+
+
+
+
+
+localStorage.setItem(
+"name",
+name
+);
+
+
+
+localStorage.setItem(
+"email",
+email
+);
+
+
+
+localStorage.setItem(
+"age",
+age
+);
+
+
+
+localStorage.setItem(
+"weight",
+weight
+);
+
+
+
+localStorage.setItem(
+"goal",
+goal
+);
+
+
+
+
+alert(
+"Profile Saved Successfully ✅"
+);
+
+
+
+calculateWater();
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ============================
+// IMAGE UPLOAD
+// ============================
+
+
+function uploadImage(){
+
+
+let file =
+
+document.getElementById(
+"imageUpload"
+).files[0];
+
+
+
+if(file){
+
+
+let reader =
+new FileReader();
+
+
+
+reader.onload=function(e){
+
+
+document.getElementById(
+"profileImage"
+).src=e.target.result;
+
+
+
+localStorage.setItem(
+"profileImage",
+e.target.result
+);
+
+
+
+};
+
+
+
+reader.readAsDataURL(file);
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ============================
+// WATER CALCULATION
+// ============================
+
+
+function calculateWater(){
+
+
+let weight =
+
+Number(
+document.getElementById(
+"profileWeight"
+).value
+);
+
+
+
+if(weight){
+
+
+let amount =
+weight * 35;
+
+
+
+document.getElementById(
+"recommendation"
+).innerHTML =
+
+amount+" ml";
+
+
+}
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

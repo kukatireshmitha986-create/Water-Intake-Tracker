@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Water Intake Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+<!-- Chart Library -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+<body>
+
+
+<script>
+
+if(localStorage.getItem("token")==null){
+
+    window.location.href="login.html";
+
+}
+
+</script>
+
+
+
+
+
+<nav class="navbar">
+
+
+<h1>
+💧 Water Tracker
+</h1>
+
+
+
+<div class="nav-links">
+
+
+<a href="index.html">
+Home
+</a>
+
+
+<a href="profile.html">
+Profile
+</a>
+
+
+
+
+<div class="user-profile">
+
+
+<img
+
+id="navProfileImage"
+
+src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+
+onclick="openProfile()"
+
+>
+
+
+
+<span id="navUsername">
+
+User
+
+</span>
+
+
+</div>
+
+
+
+
+
+<button onclick="toggleDarkMode()">
+
+🌙 Dark Mode
+
+</button>
+
+
+
+<button onclick="logout()">
+
+Logout
+
+</button>
+
+
+
+</div>
+
+
+</nav>
+
+
+
+
+
+
+
+
+
+<div class="container">
+
+
+
+<div class="welcome-card">
+
+
+<h2>
+
+Welcome,
+
+<span id="username">
+User
+</span>
+
+👋
+
+</h2>
+
+
+<p>
+
+Track your daily water intake
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard">
+
+
+
+<div class="card">
+
+<h3>
+💧 Today's Intake
+</h3>
+
+<h1 id="currentWater">
+0 ml
+</h1>
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h3>
+🎯 Daily Goal
+</h3>
+
+<h1 id="goalDisplay">
+2000 ml
+</h1>
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+<h3>
+Remaining
+</h3>
+
+<h1 id="remaining">
+2000 ml
+</h1>
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+<h3>
+📈 Progress
+</h3>
+
+<h1 id="percentage">
+0%
+</h1>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<h2>
+Daily Progress
+</h2>
+
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<h2>
+Add Water
+</h2>
+
+
+<div class="buttons">
+
+
+<button onclick="addWater(250)">
++250 ml
+</button>
+
+
+
+<button onclick="addWater(500)">
++500 ml
+</button>
+
+
+
+<button onclick="addWater(1000)">
++1000 ml
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="custom-water">
+
+
+<input
+
+type="number"
+
+id="customAmount"
+
+placeholder="Enter water ml"
+
+>
+
+
+<button onclick="addCustomWater()">
+
+Add Water
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="streak-card">
+
+
+<h2>
+🔥 Daily Streak
+</h2>
+
+
+<h1 id="streakCount">
+0 Days
+</h1>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="history">
+
+
+<h2>
+📅 Water History
+</h2>
+
+
+<ul id="historyList"></ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="chart-container">
+
+
+<h2>
+📊 Weekly Water Intake
+</h2>
+
+
+
+<canvas id="waterChart"></canvas>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<button class="reset" onclick="resetWater()">
+
+🗑 Reset Data
+
+</button>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<footer>
+
+<p>
+
+© 2026 Water Intake Tracker |
+Developed by K. Reshmitha
+
+</p>
+
+</footer>
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+
+</html>
