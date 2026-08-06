@@ -167,21 +167,6 @@ Water History & User Data
 
 ---
 
-## 📸 Screenshots
-
-(Add your project screenshots here)
-
-Example:
-
-```
-screenshots/
-├── login.png
-├── dashboard.png
-├── profile.png
-└── graph.png
-```
-
----
 
 ## 🎯 Future Improvements
 
